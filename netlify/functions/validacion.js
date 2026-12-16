@@ -2,10 +2,16 @@ import { getStore } from "@netlify/blobs";
 
 // Claves por rol, configuradas en Netlify > Site configuration > Environment variables:
 //   ADMIN_KEY (analista) · SUP_KEY (supervisoras) · CLI_KEY (clientes)
+// CORS: el admin local (archivo en la computadora) también llama a esta función
+const CORS = {
+  "access-control-allow-origin": "*",
+  "access-control-allow-methods": "POST, OPTIONS",
+  "access-control-allow-headers": "content-type",
+};
 const json = (obj, status = 200) =>
   new Response(JSON.stringify(obj), {
     status,
-    headers: { "content-type": "application/json", "cache-control": "no-store" },
+    headers: { "content-type": "application/json", "cache-control": "no-store", ...CORS },
   });
 
 function rolDe(clave) {
@@ -20,6 +26,7 @@ function rolDe(clave) {
 const sinFotos = (rows) => rows.map(({ fotos, ...resto }) => resto);
 
 export default async (req) => {
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
   if (req.method !== "POST") return json({ ok: false }, 405);
 
   let b;
