@@ -107,6 +107,10 @@ body.m-sup nav button[data-tab="adm"],body.m-sup main>section#adm{display:none!i
     <input id="gateClave" type="password" placeholder="Clave" autocomplete="current-password" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #d9c3c5;border-radius:8px;font-size:15px">
     <button id="gateBtn" style="margin-top:12px;width:100%;padding:11px;border:0;border-radius:8px;background:#8A4F55;color:#fff;font-weight:700;font-size:15px;cursor:pointer">Entrar</button>
     <div id="gateMsg" style="color:#b00020;font-size:13px;min-height:18px;margin-top:10px"></div>
+    <div id="gateSeed" style="display:none;margin-top:10px;font-size:13px;color:#3E2A2D">
+      <p style="margin:0 0 8px">Primera carga: elige el archivo de la base (base_inicial.json).</p>
+      <input id="gateFile" type="file" accept=".json,application/json">
+    </div>
   </div>
 </div>
 <header>
@@ -211,6 +215,11 @@ body.m-sup nav button[data-tab="adm"],body.m-sup main>section#adm{display:none!i
       <button class="btn sec sm" onclick="revisarAnswers()">Revisar archivo</button>
       <button class="btn sec sm" onclick="agregarAnswers()" id="btnAgregar" disabled>Agregar al histórico</button>
       <div id="resAnswers" style="margin-top:10px;font-size:13px"></div>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--borde)">
+        <p style="font-size:13px;margin:0 0 8px">Si el servidor está vacío, sube la base completa una vez.</p>
+        <button class="btn sec sm" onclick="subirYAvisar('resBase','Base completa:')">Subir base completa al servidor</button>
+        <div id="resBase" style="margin-top:10px;font-size:13px"></div>
+      </div>
     </div>
     <div class="card">
       <h3>2. Aplicar al dashboard</h3>
@@ -1014,7 +1023,12 @@ async function gateEntrar(){
 async function arrancar(rol){
   const d = await api({accion:'datos'}).catch(()=>({ok:false}));
   if (!d.ok){ sessionStorage.removeItem('ul_clave'); sessionStorage.removeItem('ul_rol'); document.getElementById('gate').style.display='flex'; gateMensaje('La clave ya no es válida. Ingresa de nuevo.'); return; }
-  if (!d.rows || !d.rows.length){ document.getElementById('gate').style.display='flex'; gateMensaje('Aún no hay datos en el servidor. El analista debe subir la base.'); return; }
+  if (!d.rows || !d.rows.length){
+    document.getElementById('gate').style.display='flex';
+    if (rol==='admin'){ document.getElementById('gateSeed').style.display='block'; gateMensaje('El servidor está vacío. Sube la base para empezar.'); }
+    else gateMensaje('Aún no hay datos publicados. El analista debe subir la base.');
+    return;
+  }
   S.rows = d.rows;
   ADMIN = rol !== 'cli';
   if (rol==='admin') document.body.classList.add('m-admin');
@@ -1025,6 +1039,17 @@ async function arrancar(rol){
   if (ADMIN) await cargarValidaciones();
 }
 document.getElementById('gateBtn').addEventListener('click', gateEntrar);
+document.getElementById('gateFile').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  gateMensaje('Subiendo la base…');
+  try{
+    const j = JSON.parse(await f.text());
+    const rows = Array.isArray(j) ? j : (j.rows || []);
+    const r = await api({accion:'subir', rows});
+    if (!r.ok) throw new Error('subir');
+    await arrancar('admin');
+  } catch(err){ gateMensaje('No se pudo subir la base. Revisa el archivo y la clave.'); }
+});
 document.getElementById('gateClave').addEventListener('keydown', e => { if (e.key==='Enter') gateEntrar(); });
 async function iniciarWeb(){
   if (WEB_LOCAL){ document.body.classList.add('m-admin'); init(); return; }
