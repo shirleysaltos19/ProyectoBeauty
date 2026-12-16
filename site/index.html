@@ -96,6 +96,79 @@ body:not(.m-admin):not(.m-sup) [data-val],body:not(.m-admin):not(.m-sup) [data-a
 body.m-sup [data-adm],body:not(.m-sup) [data-sup]{display:none!important}
 body.m-sup nav button[data-tab="adm"],body.m-sup main>section#adm{display:none!important}
 @media print{header nav,.filtros,.cfbar,.noprint,.btn{display:none!important}body{background:#fff}main{padding:0}section{display:block!important}.card,.kpi{break-inside:avoid}}
+.ins-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.ins{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:14px 16px;border-top:3px solid #8A4F55;min-width:0}
+.ins .t{font-size:12px;color:var(--gris)}
+.ins .v{font-size:22px;font-weight:700;color:#3E2A2D;margin:4px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ins .s{font-size:12px;color:var(--gris);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ins .bar{height:6px;background:#f1e4e5;border-radius:4px;margin-top:8px;overflow:hidden}
+.ins .bar span{display:block;height:100%;background:#8A4F55}
+@media (max-width:900px){.ins-row{grid-template-columns:1fr 1fr}}
+
+/* === MEJORAS VISUALES DE GRÁFICOS === */
+.card{box-shadow:0 2px 10px rgba(62,42,45,.04);transition:box-shadow .2s ease}
+.card:hover{box-shadow:0 4px 16px rgba(62,42,45,.08)}
+.card h3{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f6eeef;padding-bottom:8px;margin-bottom:14px;font-weight:700;letter-spacing:.2px}
+
+/* Barras horizontales mejoradas */
+.hbar{display:grid;grid-template-columns:minmax(100px,175px) minmax(0,1fr) minmax(110px,165px);gap:10px;align-items:center;margin:7px 0;padding:4px 6px;border-radius:7px;font-size:12.5px;transition:background .15s ease}
+.hbar:hover{background:#fbf5f6}
+.hbar>div:first-child{color:var(--negro);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbar .track{background:#f3e8ea;border-radius:999px;height:14px;overflow:hidden;position:relative}
+.hbar .fill{background:linear-gradient(90deg,#d9a9ac,#cc9195);height:100%;border-radius:999px;transition:width .45s cubic-bezier(.22,1,.36,1),opacity .2s}
+.hbar .fill.sel{background:linear-gradient(90deg,#8a4f55,#6b3a3f);box-shadow:0 0 0 2px rgba(138,79,85,.15)}
+.hbar .val{text-align:right;color:var(--negro);font-variant-numeric:tabular-nums;font-size:12px}
+.hbar .val .pct{color:var(--gris);font-size:11px;margin-left:3px}
+
+/* Barras verticales mejoradas */
+.vbars{display:flex;align-items:flex-end;gap:10px;height:230px;padding:24px 8px 6px;width:100%;max-width:100%;overflow-x:auto;background:repeating-linear-gradient(to top,rgba(138,79,85,.06) 0,rgba(138,79,85,.06) 1px,transparent 1px,transparent 46px);border-bottom:1px solid #e4d4d6;border-radius:6px 6px 0 0}
+.vbars.wide{gap:6px}
+.vbars .col{flex:1 0 48px;min-width:48px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
+.vbars.wide .col{flex:1 0 36px;min-width:36px}
+.vbars .bar-wrap{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;position:relative}
+.vbars .bar{width:76%;max-width:52px;background:linear-gradient(180deg,#d49ca0 0%,#e7c3c5 100%);border-radius:6px 6px 0 0;min-height:3px;transition:height .4s cubic-bezier(.22,1,.36,1),filter .15s,transform .15s;box-shadow:0 2px 6px rgba(138,79,85,.10)}
+.vbars.wide .bar{width:84%;max-width:34px;border-radius:4px 4px 0 0}
+.vbars .bar.on{background:linear-gradient(180deg,#8a4f55 0%,#b07076 100%);box-shadow:0 3px 10px rgba(138,79,85,.28)}
+.vbars .clk:hover .bar{filter:brightness(.93);transform:translateY(-2px)}
+.vbars .lab{font-size:11px;color:var(--gris);margin-top:6px;text-align:center;white-space:nowrap;font-weight:500}
+.vbars .num{font-size:10px;color:#5a4649;font-weight:600;margin-bottom:4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.vbars.wide .num{font-size:9.5px}
+
+/* Pastel y Dona SVG mejorados */
+.pie{display:flex;gap:22px;align-items:center;flex-wrap:wrap;justify-content:center;padding:6px 0}
+.pie svg,.donut-svg{width:220px;height:220px;flex:0 0 220px;filter:drop-shadow(0 4px 10px rgba(62,42,45,.08));overflow:visible}
+.pie .slice,.donut-slice{transition:transform .2s ease,opacity .2s ease;transform-origin:110px 110px;cursor:pointer}
+.donut-slice{transform-origin:90px 90px}
+.pie .slice:hover,.donut-slice:hover{opacity:.88;transform:scale(1.03)}
+.pie .slice.sel,.donut-slice.sel{stroke:var(--negro);stroke-width:2.5;transform:scale(1.04)}
+.leg-wrap{display:flex;flex-direction:column;gap:6px;min-width:210px;flex:1;max-width:320px}
+.leg{display:flex;align-items:center;gap:9px;font-size:13px;padding:6px 8px;border-radius:7px;border:1px solid transparent;transition:background .15s,border-color .15s}
+.leg:hover{background:#fbf5f6}
+.leg.sel{background:#f6e9ea;border-color:#d9b5b8;font-weight:600}
+.leg .sw{width:11px;height:11px;border-radius:3px;flex:0 0 11px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.leg .lbl{color:var(--negro);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.leg .meta{margin-left:auto;text-align:right;display:flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums}
+.leg .meta span{color:var(--gris);font-size:12px}
+.leg .meta b{color:var(--negro);font-size:12.5px}
+
+/* Tooltip flotante global */
+#chartTip{position:fixed;z-index:10000;pointer-events:none;background:#2f2022;color:#fff;padding:8px 11px;border-radius:8px;font-size:12px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.22);opacity:0;transform:translate(-50%,-115%) scale(.96);transition:opacity .12s ease,transform .12s ease;white-space:nowrap;border:1px solid rgba(255,255,255,.1)}
+#chartTip.show{opacity:1;transform:translate(-50%,-115%) scale(1)}
+#chartTip .t-title{font-weight:700;color:#f3d2d5;margin-bottom:2px}
+#chartTip .t-val{font-weight:600;font-size:13px;font-variant-numeric:tabular-nums}
+#chartTip .t-sub{color:#d8c7c9;font-size:11px}
+
+/* Ajustes móviles e impresión */
+@media(max-width:700px){
+  .hbar{grid-template-columns:minmax(85px,120px) minmax(0,1fr) minmax(90px,115px);gap:6px;font-size:11.5px}
+  .pie svg,.donut-svg{width:190px;height:190px;flex:0 0 190px}
+}
+@media print{
+  #chartTip{display:none!important}
+  .card{box-shadow:none!important;border:1px solid #d9c3c5!important}
+  .vbars .bar,.hbar .fill{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
 </style>
 </head>
 <body>
@@ -133,7 +206,12 @@ body.m-sup nav button[data-tab="adm"],body.m-sup main>section#adm{display:none!i
     <label>Marca<select id="fMarca"></select></label>
   </div>
   <div class="cfbar" id="cfBar"></div>
-  <div class="kpis" id="kpis"></div>
+  <div class="ins-row" id="insKpis"></div>
+  <div class="grid2">
+    <div class="card"><h3>Ventas por asesora</h3><div id="insAse"></div></div>
+    <div class="card"><h3>Participación por cliente</h3><div id="insCli"></div></div>
+  </div>
+  <div class="kpis" id="kpis" style="display:none"></div>
   <div class="card"><h3>Tendencia mensual (ventas USD)</h3><div id="tendencia"></div></div>
   <div class="card"><h3>Ventas por día</h3><div class="scrollX" id="dias"></div></div>
   <div class="grid2">
@@ -155,12 +233,13 @@ body.m-sup nav button[data-tab="adm"],body.m-sup main>section#adm{display:none!i
     <label>Mes<select id="mMes"></select></label>
     <label>Cliente<select id="mCli"></select></label>
     <label>Asesora<select id="mAse"></select></label>
-    <label>Meta total del periodo (USD)<input type="number" id="mTot" step="100" min="0"></label>
+    <label data-adm>Meta total del periodo (USD)<input type="number" id="mTot" step="100" min="0"></label>
     <button class="btn sec noprint" id="btnMetas" data-adm onclick="aplicarMetas()">Aplicar metas</button>
   </div>
   <div class="nota">La meta del mes se reparte entre las asesoras según su participación histórica. Las jornadas reducidas ya están consideradas en ese reparto. Si escribes una meta en la columna <b>Meta</b> de la tabla, esa cifra queda fija para el mes.</div>
   <div class="card"><h3>Meta por asesora · <span id="mTitulo"></span></h3><div class="tablaWrap"><table id="tMetas"></table></div></div>
   <div class="card"><h3>Meta por cliente · <span id="mTituloCli"></span></h3><div class="tablaWrap"><table id="tMetasCli"></table></div></div>
+  <div class="card"><h3>Meta por cliente y asesora · <span id="mTituloCA"></span></h3><div class="tablaWrap"><table id="tMetasCA"></table></div></div>
 </section>
 
 <section id="base">
@@ -185,11 +264,9 @@ body.m-sup nav button[data-tab="adm"],body.m-sup main>section#adm{display:none!i
 </section>
 
 <section id="alz" data-val>
-  <div class="nota rojo" id="bannerAl"></div>
   <div class="filtros" style="align-items:center">
     <button class="btn sec sm" onclick="enviarValidacion()">Enviar validación</button>
     <span id="estadoGuardado" style="font-size:13px;color:var(--gris)"></span>
-    <span id="recep" style="font-size:13px;color:var(--azul);margin-left:auto;font-weight:600"></span>
   </div>
   <div class="filtros">
     <label>Supervisor<select id="aSup"></select></label>
@@ -202,6 +279,7 @@ body.m-sup nav button[data-tab="adm"],body.m-sup main>section#adm{display:none!i
   <div class="card">
     <h3>Base completa · registros con alerta marcados</h3>
     <div class="tablaWrap"><table id="tAl"></table></div>
+    <div style="margin-top:12px;text-align:right"><button class="btn" id="btnConfTodo" onclick="confirmarTodo()">✓ Confirmar todo</button></div>
     <div class="pag"><button class="btn sec sm" onclick="pagina(-1)">Anterior</button><span id="pagTxt"></span><button class="btn sec sm" onclick="pagina(1)">Siguiente</button></div>
   </div>
 </section>
@@ -230,17 +308,10 @@ body.m-sup nav button[data-tab="adm"],body.m-sup main>section#adm{display:none!i
     <div class="card" style="grid-column:1/-1">
       <h3>Estado de validación por supervisora</h3>
       <p style="font-size:13px">Alertas por supervisora: cuántas se confirmaron, cuántas se corrigieron y cuáles faltan. "Enviado" indica si la supervisora ya envió su validación. En la versión web se muestra el envío real; en el admin local el envío aparece como "No" porque no tiene el servidor.</p>
-      <div class="filtros"><button class="btn sec sm" onclick="reiniciarSemana()">Reiniciar semana</button></div>
       <div class="tablaWrap"><table id="tEstado"></table></div>
       <div id="detEstado" style="margin-top:12px"></div>
     </div>
-    <div class="card" style="grid-column:1/-1">
-      <h3>3. Generar informe para Netlify</h3>
-      <p style="font-size:13px">Crea el archivo <b>index.html</b> con el dashboard, las metas y las correcciones ya aplicadas. No lleva alertas ni validación. Súbelo a Netlify para reemplazar el anterior.</p>
-      <p style="font-size:13px">La <b>copia de trabajo</b> es el archivo completo con todos los datos. Guárdala: es la que abres la próxima semana para cargar el nuevo Answers.</p>
-      <button class="btn sec sm" onclick="generarWeb()">Generar index.html para Netlify</button>
-      <button class="btn sec sm" onclick="exportar()">Descargar copia de trabajo</button>
-    </div>
+    
   </div>
 </section>
   <div id="lbox" data-val onclick="cerrarFoto()" style="display:none;position:fixed;inset:0;background:#000000d9;z-index:999;align-items:center;justify-content:center;flex-direction:column;gap:12px;cursor:zoom-out"><img id="lboxImg" alt="Foto de venta" style="max-width:92vw;max-height:86vh;border-radius:8px;background:#fff"><span style="color:#fff;font-size:13px">Clic para cerrar</span></div>
@@ -392,42 +463,59 @@ function isSel(k,v){
   const sel=SEL_SEL()[k]; if(sel) return sel.value===v;
   return CF[k]===v;
 }
-const PALETA = ['#CC9195','#8A4F55','#E7C3C5','#3E2A2D','#D9A9AC','#B07A7F'];
+const PALETA = ['#8A4F55','#C27D83','#E3B6BA','#4F3337','#A66268','#D49CA0','#6D484D','#EED1D3'];
+const CLI_LOGOS = {"DIPASO": "data:image/png;base64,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", "GLORIA SALTOS": "data:image/png;base64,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"};
+function _fmtCorto(v){
+  if (v >= 1000000) return '$' + (v/1000000).toFixed(1) + 'M';
+  if (v >= 10000) return '$' + (v/1000).toFixed(1) + 'k';
+  if (v >= 1000) return '$' + (v/1000).toFixed(2) + 'k';
+  return USD(v);
+}
 function hbars(el, items){
   const max = Math.max(1, ...items.map(i=>i.v));
   const sumH = items.reduce((a,i)=>a+i.v,0) || 1;
   el.innerHTML = items.length ? items.map(i => {
-    const at = i.ck ? ` clk" data-ck="${i.ck}" data-cv="${esc(String(i.cv))}"` : '';
-    return `<div class="hbar${at}><div>${esc(i.t)}</div><div class="track"><div class="fill ${isSel(i.ck,i.cv)?'sel':''}" style="width:${(i.v/max*100).toFixed(1)}%"></div></div><div class="val">${USD(i.v)} · ${(i.v/sumH*100).toFixed(1)}%</div></div>`;
-  }).join('') : '<p>Sin datos con estos filtros.</p>';
+    const pct = (i.v/sumH*100).toFixed(1);
+    const tip = esc(`${i.t}|${USD(i.v)}|${pct}% del total`);
+    const at = i.ck ? ` clk" data-ck="${i.ck}" data-cv="${esc(String(i.cv))}" data-tip="${tip}"` : ` data-tip="${tip}"`;
+    return `<div class="hbar${i.ck?at:'"'+at}><div title="${esc(i.t)}">${esc(i.t)}</div><div class="track"><div class="fill ${isSel(i.ck,i.cv)?'sel':''}" style="width:${(i.v/max*100).toFixed(1)}%"></div></div><div class="val">${USD(i.v)}<span class="pct">(${pct}%)</span></div></div>`;
+  }).join('') : '<p style="color:var(--gris);font-size:13px">Sin datos con estos filtros.</p>';
 }
 function pie(el, items){
   const tot = items.reduce((a,i)=>a+i.v,0) || 1;
   let ang = -Math.PI/2, paths = '', leg = '';
-  const R = 100, cx = 110, cy = 110;
+  const R = 98, r = 56, cx = 110, cy = 110;
   items.forEach((it,idx) => {
-    const frac = it.v/tot, col = PALETA[idx % PALETA.length], sel = isSel(it.ck,it.cv) ? ' sel' : '';
-    const at = ` clk" data-ck="${it.ck}" data-cv="${esc(String(it.cv))}"`;
-    const tip = `<title>${esc(it.t)}: ${USD(it.v)} (${(frac*100).toFixed(1)}%)</title>`;
+    const frac = it.v/tot, pct = (frac*100).toFixed(1), col = PALETA[idx % PALETA.length], sel = isSel(it.ck,it.cv) ? ' sel' : '';
+    const tipStr = esc(`${it.t}|${USD(it.v)}|${pct}% del total`);
+    const at = ` clk" data-ck="${it.ck}" data-cv="${esc(String(it.cv))}" data-tip="${tipStr}"`;
+    const tip = `<title>${esc(it.t)}: ${USD(it.v)} (${pct}%)</title>`;
     if (frac >= 0.9999) {
-      paths += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${col}" stroke="#fff" stroke-width="2" class="slice${sel}${at}>${tip}</circle>`;
+      paths += `<path d="M${cx-R},${cy} A${R},${R} 0 1 0 ${cx+R},${cy} A${R},${R} 0 1 0 ${cx-R},${cy} M${cx-r},${cy} A${r},${r} 0 1 1 ${cx+r},${cy} A${r},${r} 0 1 1 ${cx-r},${cy}" fill="${col}" fill-rule="evenodd" stroke="#fff" stroke-width="2" class="slice${sel}${at}>${tip}</path>`;
     } else {
       const a2 = ang + frac*2*Math.PI;
       const x1 = cx+R*Math.cos(ang), y1 = cy+R*Math.sin(ang), x2 = cx+R*Math.cos(a2), y2 = cy+R*Math.sin(a2);
+      const x3 = cx+r*Math.cos(a2), y3 = cy+r*Math.sin(a2), x4 = cx+r*Math.cos(ang), y4 = cy+r*Math.sin(ang);
       const large = frac > 0.5 ? 1 : 0;
-      paths += `<path d="M${cx},${cy} L${x1.toFixed(2)},${y1.toFixed(2)} A${R},${R} 0 ${large} 1 ${x2.toFixed(2)},${y2.toFixed(2)} Z" fill="${col}" stroke="#fff" stroke-width="2" class="slice${sel}${at}>${tip}</path>`;
+      paths += `<path d="M${x1.toFixed(2)},${y1.toFixed(2)} A${R},${R} 0 ${large} 1 ${x2.toFixed(2)},${y2.toFixed(2)} L${x3.toFixed(2)},${y3.toFixed(2)} A${r},${r} 0 ${large} 0 ${x4.toFixed(2)},${y4.toFixed(2)} Z" fill="${col}" stroke="#fff" stroke-width="2" class="slice${sel}${at}>${tip}</path>`;
       ang = a2;
     }
-    leg += `<div class="leg${sel}${at}><span class="sw" style="background:${col}"></span>${esc(it.t)} <span>${USD(it.v)}</span><b>${(frac*100).toFixed(1)}%</b></div>`;
+    leg += `<div class="leg${sel}${at}><span class="sw" style="background:${col}"></span><span class="lbl">${esc(it.t)}</span><div class="meta"><span>${USD(it.v)}</span><b>${pct}%</b></div></div>`;
   });
-  el.innerHTML = items.length ? `<div class="pie"><svg viewBox="0 0 220 220">${paths}</svg><div class="leg-wrap">${leg}</div></div>` : '<p>Sin datos con estos filtros.</p>';
+  const centerLbl = `<text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="11" fill="#7a6a6c">Total</text><text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="13.5" font-weight="700" fill="#3E2A2D">${_fmtCorto(tot)}</text>`;
+  el.innerHTML = items.length ? `<div class="pie"><svg viewBox="0 0 220 220">${paths}${centerLbl}</svg><div class="leg-wrap">${leg}</div></div>` : '<p style="color:var(--gris);font-size:13px">Sin datos con estos filtros.</p>';
 }
 function vbars(el, items, wide){
   const max = Math.max(1, ...items.map(i=>i.v));
-  el.innerHTML = `<div class="vbars${wide?' wide':''}"${wide?` style="min-width:${items.length*30}px"`:''}>` + items.map(i => {
-    const at = i.ck ? ` clk" data-ck="${i.ck}" data-cv="${esc(String(i.cv))}"` : '';
-    return `<div class="col${at}><div class="num">${USD(i.v)}</div><div class="bar ${isSel(i.ck,i.cv)?'on':''}" style="height:${(i.v/max*100).toFixed(1)}%"></div><div class="lab">${esc(i.t)}</div></div>`;
-  }).join('') + `</div>`;
+  const sumV = items.reduce((a,i)=>a+i.v,0) || 1;
+  el.innerHTML = items.length ? `<div class="vbars${wide?' wide':''}"${wide?` style="min-width:${items.length*38}px"`:''}>` + items.map(i => {
+    const pct = (i.v/sumV*100).toFixed(1);
+    const tip = esc(`${i.t}|${USD(i.v)}|${pct}% del periodo`);
+    const at = i.ck ? ` clk" data-ck="${i.ck}" data-cv="${esc(String(i.cv))}" data-tip="${tip}"` : ` data-tip="${tip}"`;
+    const h = i.v > 0 ? Math.max(3, (i.v/max*100)).toFixed(1) : 0;
+    const lblNum = (wide && items.length > 18) ? _fmtCorto(i.v).replace('$','') : _fmtCorto(i.v);
+    return `<div class="col${i.ck?at:'"'+at}><div class="bar-wrap"><div style="width:100%;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center"><div class="num">${i.v>0?lblNum:''}</div><div class="bar ${isSel(i.ck,i.cv)?'on':''}" style="height:${h}%"></div></div></div><div class="lab">${esc(i.t)}</div></div>`;
+  }).join('') + `</div>` : '<p style="color:var(--gris);font-size:13px">Sin datos con estos filtros.</p>';
 }
 // Filtros desde gráficas: clic en una barra aplica el filtro a toda la página
 function setFiltro(k,v){
@@ -464,6 +552,50 @@ document.getElementById('dash').addEventListener('click', e=>{
 // Dashboard
 // =========================================================
 function pesoMes(m){ const all = S.rows.reduce((a,r)=>a+tot(r),0) || 1; return S.rows.filter(r=>r.m===m).reduce((a,r)=>a+tot(r),0) / all; }
+function renderCumplAse(mes, f){
+  const el = document.getElementById('insAse');
+  if (!mes){
+    hbars(el, [...agrupar(f,d=>d.ase,d=>tot(d))].filter(([a])=>a && a!=='SIN ASESORA').map(([t,v])=>({t,v})).sort((a,b)=>b.v-a.v));
+    return;
+  }
+  const metaMes = metaTotal()*pesoMes(mes);
+  const hist = {}; ASES().forEach(a => hist[a] = S.rows.filter(r=>r.ase===a).reduce((s,r)=>s+tot(r),0) * (SAMPLE_HORAS(ciudadAse(a))/8));
+  const sumH = ASES().reduce((s,a)=>s+hist[a],0) || 1;
+  const filas = ASES().map(a => {
+    const meta = metaMes*hist[a]/sumH;
+    const venta = f.filter(r=>r.ase===a && r.m===mes).reduce((s,r)=>s+tot(r),0);
+    return {a, meta, venta};
+  }).filter(x => x.meta>0 || x.venta>0).sort((x,y) => (y.venta/(y.meta||1)) - (x.venta/(x.meta||1)));
+  el.innerHTML = filas.map(x => {
+    const p = x.meta>0 ? x.venta/x.meta*100 : 0;
+    const col = p>=100 ? '#8A4F55' : (p>=80 ? '#CC9195' : '#E7C3C5');
+    return `<div class="hbar"><div>${esc(x.a)}</div><div class="track"><div class="fill" style="width:${Math.min(p,100).toFixed(1)}%;background:${col}"></div></div><div class="val">${p.toFixed(1)}% · ${USD(x.venta)} de ${USD(x.meta)}</div></div>`;
+  }).join('') || '<p>Sin metas para este mes.</p>';
+}
+function donutCli(el, items){
+  const tot_ = items.reduce((a,i)=>a+i.v,0) || 1;
+  const R = 78, r = 48, cx = 90, cy = 90;
+  let ang = -Math.PI/2, paths = '';
+  items.forEach((it, idx) => {
+    const frac = it.v / tot_, pct = (frac*100).toFixed(1), col = PALETA[idx % PALETA.length];
+    const tipStr = esc(`${it.t}|${USD(it.v)}|${pct}% de ventas`);
+    if (frac >= 0.9999) {
+      paths += `<path d="M${cx-R},${cy} A${R},${R} 0 1 0 ${cx+R},${cy} A${R},${R} 0 1 0 ${cx-R},${cy} M${cx-r},${cy} A${r},${r} 0 1 1 ${cx+r},${cy} A${r},${r} 0 1 1 ${cx-r},${cy}" fill="${col}" fill-rule="evenodd" class="donut-slice" data-tip="${tipStr}"><title>${esc(it.t)}: ${USD(it.v)} (${pct}%)</title></path>`;
+      return;
+    }
+    const a2 = ang + frac*2*Math.PI, large = frac > 0.5 ? 1 : 0;
+    const x1 = cx + R*Math.cos(ang), y1 = cy + R*Math.sin(ang), x2 = cx + R*Math.cos(a2), y2 = cy + R*Math.sin(a2);
+    const x3 = cx + r*Math.cos(a2), y3 = cy + r*Math.sin(a2), x4 = cx + r*Math.cos(ang), y4 = cy + r*Math.sin(ang);
+    paths += `<path d="M${x1.toFixed(2)},${y1.toFixed(2)} A${R},${R} 0 ${large} 1 ${x2.toFixed(2)},${y2.toFixed(2)} L${x3.toFixed(2)},${y3.toFixed(2)} A${r},${r} 0 ${large} 0 ${x4.toFixed(2)},${y4.toFixed(2)} Z" fill="${col}" stroke="#fff" stroke-width="2" class="donut-slice" data-tip="${tipStr}"><title>${esc(it.t)}: ${USD(it.v)} (${pct}%)</title></path>`;
+    ang = a2;
+  });
+  const leg = items.map((it, idx) => {
+    const col = PALETA[idx % PALETA.length], pct = (it.v/tot_*100).toFixed(1);
+    const img = CLI_LOGOS[it.t] ? `<img src="${CLI_LOGOS[it.t]}" alt="${esc(it.t)}" style="height:22px;width:auto;display:block">` : `<b style="color:#3E2A2D">${esc(it.t)}</b>`;
+    return `<div style="display:flex;align-items:center;gap:10px;padding:7px 8px;border-bottom:1px solid #f1e4e5;border-radius:6px" data-tip="${esc(`${it.t}|${USD(it.v)}|${pct}% de ventas`)}"><span style="width:11px;height:11px;border-radius:3px;background:${col};flex:0 0 11px"></span><div style="width:120px">${img}</div><div style="margin-left:auto;text-align:right;font-size:13px;font-variant-numeric:tabular-nums"><b>${USD(it.v)}</b><div style="color:var(--gris);font-size:12px">${pct}%</div></div></div>`;
+  }).join('');
+  el.innerHTML = items.length ? `<div style="display:flex;gap:22px;align-items:center;flex-wrap:wrap;justify-content:center"><svg class="donut-svg" viewBox="0 0 180 180" style="width:180px;height:180px;flex:0 0 180px">${paths}<text x="90" y="86" text-anchor="middle" font-size="11" fill="#7a6a6c">Ventas</text><text x="90" y="104" text-anchor="middle" font-size="13.5" font-weight="700" fill="#3E2A2D">${_fmtCorto(tot_)}</text></svg><div style="flex:1;min-width:200px">${leg}</div></div>` : '<p style="color:var(--gris);font-size:13px">Sin datos con estos filtros.</p>';
+}
 function renderDash(){
   const f = filtrar(false);
   const total = f.reduce((a,d)=>a+tot(d),0), uds = f.reduce((a,d)=>a+d.c,0);
@@ -475,6 +607,27 @@ function renderDash(){
     ['Ventas', USD(total)], ['Unidades', NUM(uds)], ['Precio promedio', USD(uds? total/uds : 0)],
     ['Puntos de venta activos', NUM(pvs)], ['Asesoras activas', NUM(ases)]
   ].map(k=>`<div class="kpi"><span>${k[0]}</span><b>${k[1]}</b></div>`).join('');
+  const mesSel = fMes.value==='all' ? null : +fMes.value;
+  const metaMes = mesSel ? metaTotal()*pesoMes(mesSel) : 0;
+  const pct = mesSel && metaMes>0 ? total/metaMes*100 : null;
+  const porAse = [...agrupar(f,d=>d.ase,d=>tot(d))].filter(([a])=>a && a!=='SIN ASESORA').sort((a,b)=>b[1]-a[1]);
+  const porCli = [...agrupar(f,d=>clienteDe(d.pv),d=>tot(d))].filter(([c])=>c).sort((a,b)=>b[1]-a[1]);
+  const liderA = porAse[0], liderC = porCli[0];
+  const ins = [
+    ['Ventas del periodo', USD(total), `${NUM(uds)} unidades · ${pvs} PDV · ${ases} asesoras<br>${(() => {
+      if (!mesSel) return '';
+      const prev = agrupar(filtrar(true), d=>d.m, d=>tot(d)).get(mesSel-1) || 0;
+      if (!prev) return '<span style="color:var(--gris)">Sin mes anterior para comparar</span>';
+      const d = (total-prev)/prev*100;
+      return `<span style="color:${d>=0?'#2f7d4f':'#b00020'};font-weight:600">${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(1)}%</span> vs mes anterior (${USD(prev)})`;
+    })()}`, 100],
+    ['Precio promedio', USD(uds? total/uds : 0), 'por unidad vendida', 100],
+    ['Asesora líder', liderA ? esc(liderA[0]) : '—', liderA ? `${USD(liderA[1])} · ${(liderA[1]/(total||1)*100).toFixed(1)}% del total` : '', liderA ? liderA[1]/(total||1)*100 : 0],
+    ['Cliente líder', liderC ? esc(liderC[0]) : '—', liderC ? `${USD(liderC[1])} · ${(liderC[1]/(total||1)*100).toFixed(1)}% del total` : '', liderC ? liderC[1]/(total||1)*100 : 0]
+  ];
+  document.getElementById('insKpis').innerHTML = ins.map(k=>`<div class="ins"><div class="t">${k[0]}</div><div class="v">${k[1]}</div><div class="s">${k[2]}</div><div class="bar"><span style="width:${Math.max(0,Math.min(100,k[3])).toFixed(1)}%"></span></div></div>`).join('');
+  hbars(document.getElementById('insAse'), porAse.map(([t,v])=>({t,v})));
+  donutCli(document.getElementById('insCli'), porCli.filter(([c])=>c==='DIPASO'||c==='GLORIA SALTOS').map(([t,v])=>({t,v})));
   const tm = agrupar(filtrar(true), d=>d.m, d=>tot(d));
   vbars(document.getElementById('tendencia'), MESES_DATA.map(m=>({ck:'mes',cv:m,t:MESES[m],v:tm.get(m)||0})));
   const dm = agrupar(f, d=>d.f, d=>tot(d));
@@ -595,6 +748,7 @@ document.getElementById('bNext').addEventListener('click', ()=>{ BPAG++; renderB
 // =========================================================
 const mSel = document.getElementById('mMes'), mTot = document.getElementById('mTot');
 const mCli = document.getElementById('mCli'), mAse = document.getElementById('mAse');
+const ANALISTA = () => document.body.classList.contains('m-admin');
 const ASES = () => uniq(S.rows.map(r=>r.ase)).filter(a=>a && a!=='SIN ASESORA');
 function metaTotal(){ if (S.metas.total!==null && S.metas.total!==undefined) return +S.metas.total; return S.rows.reduce((a,r)=>a+tot(r),0); }
 function ciudadAse(a){ const c={}; S.rows.filter(r=>r.ase===a).forEach(r=>c[r.ciu]=(c[r.ciu]||0)+1); const e = Object.entries(c).sort((x,y)=>y[1]-x[1]); return e.length? e[0][0] : ''; }
@@ -613,10 +767,11 @@ function renderMetas(){
   document.getElementById('mTitulo').textContent = `${MESES[m]} 2026 · meta del mes ${USD(metaMes)}`;
   mTot.value = Math.round(metaTotal());
   document.getElementById('tMetas').innerHTML = `<thead><tr><th>Asesora</th><th class="n">Meta</th><th class="n">Ventas del mes</th><th class="n">Cumplimiento</th></tr></thead><tbody>` +
-    filas.map(r=>`<tr><td>${esc(r.a)}</td><td class="n">${ADMIN ? `<input class="inp" type="number" step="10" min="0" value="${r.meta.toFixed(2)}" data-meta="${esc(r.a)}">` : USD(r.meta)}${r.fijo?' <span class="warn" title="Meta fijada">●</span>':''}</td><td class="n">${USD(r.venta)}</td><td class="n">${r.meta>0?(r.venta/r.meta*100).toFixed(1):'0.0'}%</td></tr>`).join('') +
+    filas.map(r=>`<tr><td>${esc(r.a)}</td><td class="n">${ANALISTA() ? `<input class="inp" type="number" step="10" min="0" value="${r.meta.toFixed(2)}" data-meta="${esc(r.a)}">` : USD(r.meta)}${r.fijo?' <span class="warn" title="Meta fijada">●</span>':''}</td><td class="n">${USD(r.venta)}</td><td class="n">${r.meta>0?(r.venta/r.meta*100).toFixed(1):'0.0'}%</td></tr>`).join('') +
     `<tr class="total"><td>Total</td><td class="n">${USD(tm)}</td><td class="n">${USD(tv)}</td><td class="n">${tm>0?(tv/tm*100).toFixed(1):'0.0'}%</td></tr></tbody>`;
   reaplicarOrden('tMetas');
   renderMetasCli(metaMes, m);
+  renderMetasCA(metaMes, m);
   document.querySelectorAll('[data-meta]').forEach(inp => inp.addEventListener('change', e => { S.metas.over = S.metas.over||{}; S.metas.over[e.target.dataset.meta] = parseFloat(e.target.value)||0; renderMetas(); }));
   /*@ADM*/document.getElementById('btnMetas').classList.toggle('hide', !ADMIN);/*@/ADM*/
 }
@@ -641,7 +796,7 @@ function renderMetasCli(metaMes, m){
   const tm = filas.reduce((s,r)=>s+r.meta,0), tv = filas.reduce((s,r)=>s+r.venta,0);
   document.getElementById('mTituloCli').textContent = `${MESES[m]} 2026 · reparto de la meta del mes por cliente`;
   document.getElementById('tMetasCli').innerHTML = `<thead><tr><th>Cliente</th><th class="n">Meta</th><th class="n">Ventas del mes</th><th class="n">Cumplimiento</th></tr></thead><tbody>` +
-    filas.map(r=>`<tr><td>${esc(r.c)}</td><td class="n">${ADMIN ? `<input class="inp" type="number" step="10" min="0" value="${r.meta.toFixed(2)}" data-metacli="${esc(r.c)}">` : USD(r.meta)}${r.fijo?' <span class="warn" title="Meta fijada">●</span>':''}</td><td class="n">${USD(r.venta)}</td><td class="n">${r.meta>0?(r.venta/r.meta*100).toFixed(1):'0.0'}%</td></tr>`).join('') +
+    filas.map(r=>`<tr><td>${esc(r.c)}</td><td class="n">${ANALISTA() ? `<input class="inp" type="number" step="10" min="0" value="${r.meta.toFixed(2)}" data-metacli="${esc(r.c)}">` : USD(r.meta)}${r.fijo?' <span class="warn" title="Meta fijada">●</span>':''}</td><td class="n">${USD(r.venta)}</td><td class="n">${r.meta>0?(r.venta/r.meta*100).toFixed(1):'0.0'}%</td></tr>`).join('') +
     `<tr class="total"><td>Total</td><td class="n">${USD(tm)}</td><td class="n">${USD(tv)}</td><td class="n">${tm>0?(tv/tm*100).toFixed(1):'0.0'}%</td></tr></tbody>`;
   reaplicarOrden('tMetasCli');
   document.querySelectorAll('[data-metacli]').forEach(inp => inp.addEventListener('change', e => { S.metas.cli = S.metas.cli||{}; S.metas.cli[e.target.dataset.metacli] = parseFloat(e.target.value)||0; renderMetas(); }));
@@ -649,6 +804,31 @@ function renderMetasCli(metaMes, m){
 mSel.addEventListener('change', renderMetas);
 mCli.addEventListener('change', renderMetas);
 mAse.addEventListener('change', renderMetas);
+function renderMetasCA(metaMes, m){
+  const tb = document.getElementById('tMetasCA'); if (!tb) return;
+  const CLIS = uniq(S.rows.map(r=>clienteDe(r.pv))).filter(Boolean);
+  const hC = {}; CLIS.forEach(c => hC[c] = S.rows.filter(r=>clienteDe(r.pv)===c).reduce((s,r)=>s+tot(r),0));
+  const sumC = CLIS.reduce((s,c)=>s+hC[c],0) || 1;
+  const filas = [];
+  CLIS.forEach(c => {
+    const metaC = (S.metas.cli && S.metas.cli[c]!==undefined) ? S.metas.cli[c] : metaMes*hC[c]/sumC;
+    const ases = uniq(S.rows.filter(r=>clienteDe(r.pv)===c).map(r=>r.ase)).filter(a=>a && a!=='SIN ASESORA');
+    const hA = {}; ases.forEach(a => hA[a] = S.rows.filter(r=>clienteDe(r.pv)===c && r.ase===a).reduce((s,r)=>s+tot(r),0));
+    const sumA = ases.reduce((s,a)=>s+hA[a],0) || 1;
+    ases.forEach(a => {
+      const meta = metaC*hA[a]/sumA;
+      const venta = S.rows.filter(r=>clienteDe(r.pv)===c && r.ase===a && r.m===m).reduce((s,r)=>s+tot(r),0);
+      if (meta>0 || venta>0) filas.push({c, a, meta, venta});
+    });
+  });
+  const vis = filas.filter(r => (mCli.value==='all'||r.c===mCli.value) && (mAse.value==='all'||r.a===mAse.value))
+    .sort((x,y)=> x.c.localeCompare(y.c,'es') || y.meta-x.meta);
+  const tm = vis.reduce((s,r)=>s+r.meta,0), tv = vis.reduce((s,r)=>s+r.venta,0);
+  document.getElementById('mTituloCA').textContent = `${MESES[m]} 2026 · reparto de la meta de cada cliente entre sus asesoras`;
+  tb.innerHTML = `<thead><tr><th>Cliente</th><th>Asesora</th><th class="n">Meta</th><th class="n">Ventas del mes</th><th class="n">Cumplimiento</th></tr></thead><tbody>` +
+    vis.map(r=>`<tr><td>${esc(r.c)}</td><td>${esc(r.a)}</td><td class="n">${USD(r.meta)}</td><td class="n">${USD(r.venta)}</td><td class="n">${r.meta>0?(r.venta/r.meta*100).toFixed(1):'0.0'}%</td></tr>`).join('') +
+    `<tr class="total"><td>Total</td><td></td><td class="n">${USD(tm)}</td><td class="n">${USD(tv)}</td><td class="n">${tm>0?(tv/tm*100).toFixed(1):'0.0'}%</td></tr></tbody>`;
+}
 function poblarMetas(){
   const fill = (el, vals, todos) => {
     const prev = el.value;
@@ -690,7 +870,7 @@ function renderBanner(){
   document.getElementById('nAl').textContent = pend || '';
   const porSup = uniq([...ALERTA.keys()].map(i=>S.rows.find(r=>r.i===i).sup)).map(s=>`${esc(s)}: ${[...ALERTA.keys()].filter(i=>S.rows.find(r=>r.i===i).sup===s).length}`).join(' · ');
   const corr = [...ALERTA.keys()].filter(i=>estadoRow(S.rows.find(r=>r.i===i))==='Corregido aplicado').length;
-  document.getElementById('bannerAl').innerHTML = `<b>${n} registros con alerta de precio</b> (${pend} sin validar · ${corr} ya corregidos y aplicados). ${porSup}.`;
+  const bn=document.getElementById('bannerAl'); if (bn) bn.innerHTML = `<b>${n} registros con alerta de precio</b> (${pend} sin validar · ${corr} ya corregidos y aplicados). ${porSup}.`;
 }
 function filtrarAl(){
   return S.rows.filter(r => (aSup.value==='all'||r.sup===aSup.value) && (!aSoloAl.checked || ALERTA.has(r.i)) &&
@@ -983,6 +1163,22 @@ async function enviarValidacion(){
   try{ await api({accion:'enviar', sup}); setEstado('Validación enviada ✓'); await cargarValidaciones(); }
   catch(e){ setEstado('No se pudo enviar, intenta de nuevo'); }
 }
+async function confirmarTodo(){
+  const sup = aSup.value;
+  if (!sup || sup==='all'){ alert('Primero elige tu nombre en el filtro Supervisor.'); return; }
+  const pend = S.rows.filter(r => r.sup===sup && ALERTA.has(r.i) && estadoRow(r)==='Sin validar');
+  if (!pend.length){ alert('No tienes alertas pendientes.'); return; }
+  if (!confirm(`¿Seguro que toda la información de ${pend.length} alertas está activa y correcta?\n\nSe confirmarán todas y se enviará tu validación.`)) return;
+  pend.forEach(r => { r.es='OK'; r.cr=null; });
+  renderAll();
+  setEstado(`Confirmando ${pend.length} alertas…`);
+  try{
+    for (const r of pend) await api({accion:'guardar', sup, id:r.i, estado:'OK', precio:null});
+    await api({accion:'enviar', sup});
+    setEstado('Validación enviada ✓');
+    await cargarValidaciones();
+  } catch(e){ setEstado('Error al enviar, intenta de nuevo'); }
+}
 async function reiniciarSemana(){
   const clave = window.prompt('Clave de administración para reiniciar la semana:'); if (!clave) return;
   try{ const r = await api({accion:'reset', clave}); if (!r.ok){ alert('Clave incorrecta'); return; } setEstado('Semana reiniciada'); await cargarValidaciones(); }
@@ -1059,5 +1255,24 @@ async function iniciarWeb(){
 }
 iniciarWeb();
 </script>
+
+<div id="chartTip" aria-hidden="true"></div>
+<script>
+(function(){
+  const tip = document.getElementById('chartTip');
+  if(!tip) return;
+  document.addEventListener('mousemove', e => {
+    const el = e.target.closest('[data-tip]');
+    if(!el){ tip.classList.remove('show'); return; }
+    const parts = (el.getAttribute('data-tip') || '').split('|');
+    tip.innerHTML = `<div class="t-title">${parts[0]||''}</div><div class="t-val">${parts[1]||''}</div>${parts[2]?`<div class="t-sub">${parts[2]}</div>`:''}`;
+    tip.style.left = Math.min(window.innerWidth - 110, Math.max(110, e.clientX)) + 'px';
+    tip.style.top = Math.max(60, e.clientY - 12) + 'px';
+    tip.classList.add('show');
+  });
+  document.addEventListener('scroll', () => tip.classList.remove('show'), true);
+})();
+</script>
+
 </body>
 </html>
